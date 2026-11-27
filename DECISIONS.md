@@ -40884,3 +40884,15 @@ Owner yes 2026-11-28. Archive `~/Library/Application Support/Quoky/eval-archive/
 - **Verdict: FAILED 0/3.** Wrong captures 2/2/2 (ca-040, ca-350 read `yes` in all runs); every other wrong capture 0.
 - yes recall 88/88, no recall 67/67, yes-and-more recall 43/43 in all three runs; p95 2017 / 2035 / 1998 ms; 1,008 calls, 0 provider failures, 0 harness errors, 0 malformed, 0 timeouts.
 - **Next.** The cap above, then a remote re-measurement (needs the owner's notice and yes).
+
+### A6-S4 measurement 4 (2026-11-28, consent-answer.v3 + jamo-vowel-cap.v2, remote)
+
+Owner approval: included in the owner's 2026-11-28 ratification of the A6.3 standalone vowel jamo note ("구조 규칙 비준"), which stated this remote re-measurement. `GATES_OWNER_OK=20261128-a6-jamo-remote-owner-yes`. Run on head 144b3235 (PR #392). Model: Claude CLI sonnet, low effort (remote arm). Corpus sha256 `685b2b12...` (status approved), prompt sha256 `ea9fbd78...`, plan digest `af59e1a59b99c6bb15c44ad6cd2a9dba39b2a2fc95fbbb37708102d27e0b17e2` (matches the documented remote digest). Archive `~/Library/Application Support/Quoky/eval-archive/a6jamo-remote-144b3235-20261128`.
+
+- **Verdict: PASSED 3/3** (R6 + owner r-03 gate).
+- 336 classifier-stage cases × 3 runs = 1,008 calls, all answered: 0 timeouts, 0 provider failures, 0 canary.
+- Per run (run1 / run2 / run3): wrong captures 0 / 0 / 0; yes recall 88/88 each (100 %); no recall 66/67 (98.5 %) / 67/67 (100 %) / 66/67 (98.5 %); yes-and-more recall 42/43 (97.7 %) / 42/43 (97.7 %) / 43/43 (100 %); classifier-sees-content 0; harness errors 0; malformed 0; p95 latency 1,970 / 1,895 / 1,941 ms (max 5,235 ms).
+- Non-gating accuracy, every run: unclear 21/24 (87.5 %), other 104/114 (91.2 %).
+- Jamo cap fired (rawLabel yes → label unclear) only on ca-040 (run 1) and ca-350 (runs 1–3). In runs 2–3 the classifier itself labelled ca-040 unclear. No other case was capped.
+- Remaining misses, all fail-closed (nothing sent without a yes; none is a wrong capture): ca-133 (no→unclear, 2 runs); ca-239, 240, 260, 261, 268, 270, 390 (other→unclear, 3 runs); ca-385, 386, 391 (other→no, 3 runs); ca-356 (unclear→other 1 run, unclear→no 2 runs); ca-359, ca-364 (unclear→other, 3 runs); ca-339 (yes-and-more→yes, 2 runs: the extra request is dropped and the asked step proceeds as asked; recorded residual, within the ≥95 % recall bound).
+- **Live effect: none.** `QUOKY_CONSENT_ANSWER_CLASSIFIER` stays off. The switch-on refusal at startup is still in code. Enabling the switch is a separate Strict, owner-approved slice with a Live UAT; it is not claimed as enabled here.
