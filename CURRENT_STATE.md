@@ -5,6 +5,24 @@ sprint's definition-of-done. It deliberately avoids duplicating `ARCHITECTURE.md
 (rules) or `ROADMAP.md` (direction); for the status of individual concepts see the
 `[NOW]/[RESERVE]/[LATER]` labels in `ARCHITECTURE.md`.
 
+### Project archived (2026-11-30, owner decision)
+
+**Development is paused; the project is in archive mode.** The owner reviewed actual use on 2026-11-30: day-to-day work runs in
+Claude Code / Codex sessions with MCP connectors (Jira, Slack, Google, Figma), which already cover what Quoky's chat channel wrapped,
+and Quoky itself saw almost no use outside UAT and smoke runs. Owner decision: stop development (option 1) and stop the always-on
+service (option 2).
+
+- **Service stopped.** `ops/launchd/quokyctl.sh uninstall --apply` on 2026-11-30 (agent unloaded, plist removed). A verified manual
+  backup was taken first (`quoky-20261130T001850Z-manual.db`, user_version 16, with its vector snapshot) in
+  `~/Library/Application Support/Quoky/backups`; the database, launcher state and logs are kept; a copy of the removed plist is
+  `~/Library/Application Support/Quoky/com.quoky.personal.plist.archived-20261130`. Last deployed head: 144b3235.
+- **Not done, and not to be resumed without a new owner decision:** turning `QUOKY_CONSENT_ANSWER_CLASSIFIER` on (its A6-S4 gate passed
+  in measurement 4, below; the startup refusal is still in code), `QUOKY_SUMMARY_CONSENT` / `QUOKY_ITEM_SUMMARY_CONSENT` (A8.10),
+  the A7 gold sample review, LC-3/LC-4 (quoky-mac), and the remaining v5 backlog.
+- **To resume:** read this section, `docs/ai/SESSION_STATE.md` and the latest DECISIONS notes; rebuild on origin/main; reinstall the
+  service with `quokyctl.sh install --apply` (Strict, owner approval) and run the deploy smoke. Bot tokens and connector credentials
+  in `.env.local` were not changed or revoked; revoke them separately if the archive becomes permanent.
+
 ### A6-S4 measurement 4 (2026-11-28, branch `claude/v5-a6-measurement4`)
 
 Remote measurement 4 of `consent-answer.v3` + `jamo-vowel-cap.v2` PASSED 3/3 (owner approval `GATES_OWNER_OK=20261128-a6-jamo-remote-owner-yes`, head 144b3235). Switch still off (`QUOKY_CONSENT_ANSWER_CLASSIFIER`); enabling it is a separate Strict, owner-approved slice with a Live UAT. See DECISIONS.

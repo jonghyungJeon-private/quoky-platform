@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [SemVer](https://semver.org/). Commits follow
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## Unreleased — Project archived (2026-11-30)
+
+- **Changed.** Owner decision: development paused and the always-on service stopped (`quokyctl.sh uninstall --apply`, after a verified
+  manual backup). No code change. See `CURRENT_STATE.md` "Project archived".
+
 ## Unreleased — A6-S4 measurement 4 (2026-11-28)
 
 - **Measured.** A6-S4 measurement 4 (`consent-answer.v3` + `jamo-vowel-cap.v2`, remote sonnet low, owner approval `GATES_OWNER_OK=20261128-a6-jamo-remote-owner-yes`, head 144b3235): PASSED 3/3 (wrong captures 0/0/0; yes 100 %, no 98.5–100 %, yes-and-more 97.7–100 % recall; 1,008 calls, 0 failures). Corpus and prompt unchanged; no code change; `QUOKY_CONSENT_ANSWER_CLASSIFIER` stays off. See DECISIONS and `docs/eval/a6-s4-corpus-summary.md`.
