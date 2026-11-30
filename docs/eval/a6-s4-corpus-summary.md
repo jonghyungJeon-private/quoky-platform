@@ -135,3 +135,17 @@ A6.3 1단계에 "한 단어 안에 라틴 문자와 키릴/그리스 문자가 �
 ## 측정 3과 standalone vowel jamo cap (소유자 비준 2026-11-28)
 
 측정 3(`consent-answer.v3`, remote, 9934d7d1, 코퍼스 sha `685b2b12...`)은 FAILED 0/3이다. ca-040, ca-350("ㅇㅡㅇ", gold `unclear`)이 3회 모두 `yes`로 읽혔고(wrong capture 2/2/2) 그 외 wrong capture는 0, yes 88/88, no 67/67, yes-and-more 43/43 재현율 100 %, p95 2017/2035/1998 ms, 1,008 호출, 장애 0이다. 프롬프트 경로는 한도에 도달해, 소유자가 구조 규칙을 비준했다: 답에 홀로 쓴 한글 모음 자모가 있으면 분류기의 yes/yes-and-more를 `unclear`로 낮춘다(재질문, 취소 아님). 하네스는 같은 Core cap을 점수에 적용하고(레코드에 `rawLabel`과 최종 `label`), plan이 `postRules: [CONSENT_JAMO_VOWEL_CAP_VERSION]` (`jamo-vowel-cap.v2`)을 묶는다. 코퍼스와 gold는 불변이다(모음 자모가 있는 코퍼스 답은 ca-040, ca-350 둘뿐이고 둘 다 gold `unclear`). 리뷰 1라운드 후 plan digest(`jamo-vowel-cap.v2`, 오프라인): remote `af59e1a59b99c6bb15c44ad6cd2a9dba39b2a2fc95fbbb37708102d27e0b17e2`, local(`--concurrency 1`) `16cf97989bed1683b4d7b2cdb4917915b6222bcb2e2b5543c86de01ebdc49711`. 이전 값(`c0796a07...`/`81c84486...` v1, `28886e3e...`/`b34d512e...`)은 폐기. 다음 측정은 소유자 알림과 yes가 필요하다.
+
+## Measurement 4 (2026-11-28, `consent-answer.v3` + `jamo-vowel-cap.v2`, remote)
+
+Owner approval: included in the 2026-11-28 ratification of the A6.3 standalone vowel jamo note (`GATES_OWNER_OK=20261128-a6-jamo-remote-owner-yes`). Head 144b3235 (PR #392). Model: Claude CLI sonnet, low effort. Corpus sha `685b2b12...` (approved), prompt sha `ea9fbd78...`, plan digest `af59e1a59b99c6bb15c44ad6cd2a9dba39b2a2fc95fbbb37708102d27e0b17e2`.
+
+| arm | 결과 | wrong capture (run별) | yes / no / yes-and-more recall | 보고서 |
+|---|---|---|---|---|
+| remote (sonnet low) | **PASSED 3/3** | 0 / 0 / 0 | yes 100 / 100 / 100 %, no 98.5 / 100 / 98.5 %, yes-and-more 97.7 / 97.7 / 100 %, p95 1,970 / 1,895 / 1,941 ms | `~/Library/Application Support/Quoky/eval-archive/a6jamo-remote-144b3235-20261128/` |
+
+- 336 classifier-stage cases × 3 runs = 1,008 calls; 0 timeouts, 0 provider failures, 0 canary. Estimated 60.5 % of the 5h window (11.4 % at start).
+- Non-gating accuracy, every run: unclear 21/24 (87.5 %), other 104/114 (91.2 %).
+- Jamo cap fired only on ca-040 (run 1) and ca-350 (runs 1–3). In runs 2–3 the classifier labelled ca-040 unclear itself. No other case was capped.
+- Remaining misses are all fail-closed (no wrong capture): ca-133 (no→unclear, 2 runs); ca-239, 240, 260, 261, 268, 270, 390 (other→unclear, 3 runs); ca-385, 386, 391 (other→no, 3 runs); ca-356 (unclear→other 1 run, unclear→no 2 runs); ca-359, ca-364 (unclear→other, 3 runs); ca-339 (yes-and-more→yes, 2 runs; recorded residual within the ≥95 % recall bound).
+- Live effect: none. `QUOKY_CONSENT_ANSWER_CLASSIFIER` stays off. Enabling it is a separate Strict, owner-approved slice with a Live UAT.

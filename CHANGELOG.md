@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [SemVer](https://semver.org/). Commits follow
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## Unreleased — Project archived (2026-11-30)
+
+- **Changed.** Owner decision: development paused and the always-on service stopped (`quokyctl.sh uninstall --apply`, after a verified
+  manual backup). No code change. See `CURRENT_STATE.md` "Project archived".
+
+## Unreleased — A6-S4 measurement 4 (2026-11-28)
+
+- **Measured.** A6-S4 measurement 4 (`consent-answer.v3` + `jamo-vowel-cap.v2`, remote sonnet low, owner approval `GATES_OWNER_OK=20261128-a6-jamo-remote-owner-yes`, head 144b3235): PASSED 3/3 (wrong captures 0/0/0; yes 100 %, no 98.5–100 %, yes-and-more 97.7–100 % recall; 1,008 calls, 0 failures). Corpus and prompt unchanged; no code change; `QUOKY_CONSENT_ANSWER_CLASSIFIER` stays off. See DECISIONS and `docs/eval/a6-s4-corpus-summary.md`.
+
 ## Unreleased — A6.3 standalone vowel jamo note (2026-11-28)
 
 - **Changed.** Consent answer (A6.3, after the classifier and before the bind; switch on only): a classifier `yes`/`yes-and-more` on a reply with a standalone Hangul vowel jamo (character-class rule, NFC and NFKC) is lowered to `unclear` and re-asked once (audit `jamo-vowel-cap`); owner ratification 2026-11-28 after measurement 3 (FAILED 0/3 on ca-040, ca-350). The eval harness applies the same Core cap and records `rawLabel`; the plan binds `postRules: [CONSENT_JAMO_VOWEL_CAP_VERSION] (`jamo-vowel-cap.v2`)` (new plan digests in DECISIONS). Corpus unchanged; switch off: no effect.
